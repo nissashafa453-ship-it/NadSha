@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Kue NadSha</title>
+
+  <style>
+    /* ---- STYLE LOGIN GATE ---- */
+    #loginPage, #registerPage {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5d6a1;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      width: 350px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #d2a679;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #fa75be;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #e85ea8; }
+
+    a { color: #6a3b2e; cursor: pointer; text-decoration: none; }
+
+    /* ---- STYLE WEBSITE ASLI ---- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #d8ab67;
+    }
+    header {
+      background-color: #fa75be;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    nav {
+      background-color: #fdacd2;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      gap: 20px;
+      align-items: center;
+    }
+    nav a, #logoutBtn {
+      color: #5a3e2b;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .produk {
+      background: white;
+      border-radius: 10px;
+      width: 250px;
+      margin: 15px;
+      text-align: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: .2s;
+    }
+    .produk:hover { transform: scale(1.05); }
+    .produk img {
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+    }
+    .produk button {
+      background: #ee0d0d;
+      padding: 10px 20px;
+      color: white;
+      border: none;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+    footer {
+      background-color: #283add;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 20px;
+    }
+
+    /* sembunyikan web sebelum login */
+    #webContent { display: none; }
+  </style>
+</head>
+
+<body>
+
+<!-- ===================== LOGIN PAGE ====================== -->
+<div id="loginPage">
+  <div class="box">
+    <h2>LOGIN</h2>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+    <p>Belum punya akun? <a onclick="showRegister()">Daftar</a></p>
+  </div>
+</div>
+
+<!-- ===================== REGISTER PAGE ====================== -->
+<div id="registerPage" style="display:none;">
+  <div class="box">
+    <h2>REGISTER</h2>
+    <input id="regEmail" type="email" placeholder="Email">
+    <input id="regPass" type="password" placeholder="Password">
+    <button onclick="register()">Daftar</button>
+    <p>Sudah punya akun? <a onclick="showLogin()">Login</a></p>
+  </div>
+</div>
+
+<!-- ===================== WEBSITE CONTENT ====================== -->
+<div id="webContent">
+
+  <header>
+    <h1>Toko Kue Sweet NadSha</h1>
+    <p>Kue Lezat, Manisnya Bikin Bahagia!</p>
+  </header>
+
+  <nav>
+    <a href="#">Beranda</a>
+    <a href="#produk">Produk</a>
+    <a href="#tentang">Tentang Kami</a>
+    <a href="#kontak">Kontak</a>
+
+    <!-- LINK GOOGLE HTTPS: buka di tab baru -->
+    <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a>
+
+    <a id="logoutBtn" onclick="logout()">Logout</a>
+  </nav>
+
+  <div id="produk" class="container">
+    <div class="produk">
+      <img src="gambar4.png" alt="Kue Coklat">
+      <h3>Kue Coklat Lumer</h3>
+      <p>Rp 25.000</p>
+      <button>Beli Sekarang</button>
+    </div>
+
+    <div class="produk">
+      <img src="gambar1.png" alt="Cheese Cake">
+      <h3>Cheese Cake Lembut</h3>
+      <p>Rp 30.000</p>
+      <button>Beli Sekarang</button>
+    </div>
+
+    <div class="produk">
+      <img src="gambar3.png" alt="Cupcake Vanila">
+      <h3>Cupcake Vanila</h3>
+      <p>Rp 15.000</p>
+      <button>Beli Sekarang</button>
+    </div>
+
+    <div class="produk">
+      <img src="gambar5.png" alt="Donat Coklat">
+      <h3>Donat Coklat</h3>
+      <p>Rp 10.000</p>
+      <button>Beli Sekarang</button>
+    </div>
+
+    <div class="produk">
+      <img src="gambar2.png" alt="Brownies Premium">
+      <h3>Brownies Premium</h3>
+      <p>Rp 35.000</p>
+      <button>Beli Sekarang</button>
+    </div>
+  </div>
+
+  <section id="tentang">
+    <h2>Tentang Kami</h2>
+    <p>
+      <strong>Toko Kue Sweet NadSha</strong> hadir dari kecintaan kami terhadap dunia kue dan manisnya kebersamaan. Nama “NadSha” terinspirasi dari gabungan dua nama pendirinya — melambangkan kerja sama, cinta, dan semangat dalam setiap adonan yang kami buat.
+      Kami percaya bahwa setiap kue punya cerita dan makna tersendiri. Karena itu, semua produk NadSha dibuat dengan bahan-bahan pilihan berkualitas, tanpa pengawet, dan selalu fresh dari oven.
+    </p>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak Kami</h2>
+    <p>
+      Jika kamu ingin memesan atau bertanya seputar produk kami, hubungi kami melalui:<br><br>
+      📞 <strong>Telepon / WhatsApp:</strong> 0821-4799-8533 <br>
+      📍 <strong>Alamat:</strong> Jl. Mawar No. 25, Smanju, Indonesia <br>
+      ✉️ <strong>Email:</strong> NadShaCake@gmail.com
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Toko Kue NadSha</p>
+    <!-- Tombol/Link Google tambahan di footer -->
+    <p><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Buka Google (https)</a></p>
+  </footer>
+
+</div>
+
+<script>
+  // SHOW/HIDE LOGIN & REGISTER PAGES
+  function showLogin() {
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("registerPage").style.display = "none";
+  }
+  function showRegister() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("registerPage").style.display = "flex";
+  }
+
+  // REGISTER (simpan ke localStorage)
+  function register() {
+    let email = document.getElementById("regEmail").value.trim();
+    let pass = document.getElementById("regPass").value;
+
+    if (!email || !pass) {
+      alert("Semua data harus diisi!");
+      return;
+    }
+
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPass", pass);
+
+    alert("Registrasi berhasil! Silakan login.");
+    showLogin();
+  }
+
+  // LOGIN (cek localStorage)
+  function login() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let pass = document.getElementById("loginPass").value;
+
+    if (email === localStorage.getItem("userEmail") &&
+        pass === localStorage.getItem("userPass")) {
+
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("registerPage").style.display = "none";
+      document.getElementById("webContent").style.display = "block";
+    } else {
+      alert("Email atau password salah!");
+    }
+  }
+
+  // LOGOUT
+  function logout() {
+    document.getElementById("webContent").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPass").value = "";
+  }
+</script>
+
+</body>
+</html>

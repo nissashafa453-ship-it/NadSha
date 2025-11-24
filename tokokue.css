@@ -1,0 +1,117 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #d8ab67;
+}
+
+/* Header */
+header {
+  background-color: #fa75be;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Navigasi */
+nav {
+  background-color: #fdacd2;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+nav a {
+  color: #5a3e2b;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Produk */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+.produk {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  margin: 15px;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.produk:hover {
+  transform: scale(1.05);
+}
+
+.produk img {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+}
+
+.produk h3 {
+  color: #333;
+  margin: 10px 0;
+}
+
+.produk p {
+  color: #888;
+  margin: 5px 0;
+}
+
+.produk button {
+  background-color: #ee0d0d;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.produk button:hover {
+  background-color: #e07b00;
+}
+
+/* Section */
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+section h2 {
+  color: #0c0907;
+  margin-bottom: 15px;
+}
+
+section p {
+  color: #0c0707;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Footer */
+footer {
+  background-color: #283add;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 20px;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .produk {
+    width: 90%;
+  }
+}

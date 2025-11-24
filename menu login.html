@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Toko Kue NadSha</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5d6a1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-box {
+      background-color: #ffffff;
+      width: 350px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #6a3b2e;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d2a679;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+
+    button {
+      background-color: #fa75be;
+      border: none;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #e85ea8;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 12px;
+      color: #6a3b2e;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <form onsubmit="return login()">
+      <div class="input-group">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="Masukkan email" required>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Masukkan password" required>
+      </div>
+
+      <button type="submit">Masuk</button>
+    </form>
+
+    <a href="index.html">← Kembali ke Beranda</a>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if(email === "admin@gmail.com" && password === "12345") {
+        alert("Login berhasil!");
+        window.location.href = "index.html";
+      } else {
+        alert("Email atau password salah!");
+      }
+
+      return false;
+    }
+  </script>
+
+</body>
+</html>
